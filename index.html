@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>海底小宇宙放映室 Tiny Wonders Cinema</title>
+<meta name="description" content="海底小宇宙放映室 — Yunling 的潛水影片：海龜、珊瑚礁與紅魚群，點開就能看。" />
+<meta property="og:title" content="海底小宇宙放映室 Tiny Wonders Cinema" />
+<meta property="og:description" content="潛水影片放映室：玳瑁海龜、珊瑚礁牆、紅魚群與軟珊瑚花園，點開就能看。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://yunling0313.github.io/DiveReels/" />
+<meta property="og:image" content="https://yunling0313.github.io/DiveReels/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: linear-gradient(180deg, #dff4fb 0%, #bfe9f7 34%, #8fd3ee 62%, #5fb6dd 100%);
+    color: #08324a;
+    min-height: 100vh;
+  }
+  header {
+    position: relative;
+    text-align: center;
+    padding: 56px 20px 40px;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: url("posters/dive-1.jpg") center 38% / cover no-repeat;
+    opacity: .30;
+  }
+  header::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 55%, rgba(191,233,247,.9));
+  }
+  header .inner { position: relative; z-index: 1; }
+  h1 {
+    font-size: clamp(30px, 6vw, 52px);
+    letter-spacing: .04em;
+    color: #06405e;
+    text-shadow: 0 2px 14px rgba(255,255,255,.85);
+  }
+  .subtitle {
+    margin-top: 10px;
+    font-size: clamp(15px, 2.6vw, 20px);
+    font-weight: 600;
+    letter-spacing: .22em;
+    color: #0b6b8f;
+    text-transform: uppercase;
+  }
+  .intro { margin: 16px auto 0; max-width: 620px; font-size: 15px; line-height: 1.7; color: #14536e; }
+  main { max-width: 1080px; margin: 0 auto; padding: 8px 18px 56px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+  .card {
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(6,64,94,.22);
+  }
+  .player { position: relative; aspect-ratio: 16 / 9; background: #04283c; }
+  .player video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .playbtn {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, rgba(4,40,60,0), rgba(4,40,60,.28));
+    border: 0; cursor: pointer; width: 100%;
+  }
+  .playbtn span {
+    width: 68px; height: 68px; border-radius: 50%;
+    background: rgba(255,255,255,.92);
+    color: #0b6b8f; font-size: 26px;
+    display: flex; align-items: center; justify-content: center;
+    padding-left: 5px;
+    box-shadow: 0 8px 22px rgba(4,40,60,.35);
+    transition: transform .15s ease;
+  }
+  .playbtn:hover span, .playbtn:focus-visible span { transform: scale(1.08); }
+  .card.playing .playbtn { display: none; }
+  .meta { padding: 16px 18px 18px; }
+  .meta h2 { font-size: 19px; color: #06405e; }
+  .meta .en { margin-top: 3px; font-size: 13.5px; color: #2b7a99; letter-spacing: .02em; }
+  .meta .dur {
+    display: inline-block; margin-top: 10px;
+    font-size: 12.5px; font-weight: 600; color: #0b6b8f;
+    background: #dff2fa; border-radius: 999px; padding: 3px 11px;
+  }
+  footer { text-align: center; padding: 0 20px 42px; font-size: 13px; color: #14536e; line-height: 1.8; }
+  footer a { color: #0b6b8f; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <h1>🎬 海底小宇宙放映室</h1>
+    <div class="subtitle">Tiny Wonders Cinema</div>
+    <p class="intro">Yunling 的潛水影片小放映室——海龜巡游、珊瑚礁牆、紅魚群與軟珊瑚花園，點封面就能播放。</p>
+  </div>
+</header>
+<main>
+  <div class="grid">
+    <article class="card">
+      <div class="player">
+        <video controls preload="metadata" poster="posters/dive-1.jpg" playsinline>
+          <source src="videos/dive-1.mp4" type="video/mp4" />
+        </video>
+        <button class="playbtn" type="button" aria-label="播放：玳瑁海龜巡游珊瑚礁"><span>▶</span></button>
+      </div>
+      <div class="meta">
+        <h2>玳瑁海龜巡游珊瑚礁</h2>
+        <div class="en">Hawksbill Turtle over the Reef</div>
+        <span class="dur">⏱ 0:16</span>
+      </div>
+    </article>
+    <article class="card">
+      <div class="player">
+        <video controls preload="metadata" poster="posters/dive-2.jpg" playsinline>
+          <source src="videos/dive-2.mp4" type="video/mp4" />
+        </video>
+        <button class="playbtn" type="button" aria-label="播放：紅魚群環繞的礁壁"><span>▶</span></button>
+      </div>
+      <div class="meta">
+        <h2>紅魚群環繞的礁壁</h2>
+        <div class="en">Anthias School on the Reef Wall</div>
+        <span class="dur">⏱ 0:07</span>
+      </div>
+    </article>
+    <article class="card">
+      <div class="player">
+        <video controls preload="metadata" poster="posters/dive-3.jpg" playsinline>
+          <source src="videos/dive-3.mp4" type="video/mp4" />
+        </video>
+        <button class="playbtn" type="button" aria-label="播放：珊瑚礁牆與魚群"><span>▶</span></button>
+      </div>
+      <div class="meta">
+        <h2>珊瑚礁牆與魚群</h2>
+        <div class="en">Coral Wall &amp; Reef Fish</div>
+        <span class="dur">⏱ 0:10</span>
+      </div>
+    </article>
+    <article class="card">
+      <div class="player">
+        <video controls preload="metadata" poster="posters/dive-4.jpg" playsinline>
+          <source src="videos/dive-4.mp4" type="video/mp4" />
+        </video>
+        <button class="playbtn" type="button" aria-label="播放：軟珊瑚花園"><span>▶</span></button>
+      </div>
+      <div class="meta">
+        <h2>軟珊瑚花園</h2>
+        <div class="en">Soft Coral Garden</div>
+        <span class="dur">⏱ 0:29</span>
+      </div>
+    </article>
+  </div>
+</main>
+<footer>
+  海底小宇宙放映室 Tiny Wonders Cinema · 潛水影片 Dive Reels<br />
+  更多海洋生物照片：<a href="https://sites.google.com/view/2026-pg/home">海底小宇宙 Tiny Wonders Under the Sea</a>
+</footer>
+<script>
+  document.querySelectorAll(".card").forEach(function (card) {
+    var video = card.querySelector("video");
+    var btn = card.querySelector(".playbtn");
+    btn.addEventListener("click", function () { video.play(); });
+    video.addEventListener("play", function () {
+      card.classList.add("playing");
+      document.querySelectorAll(".card video").forEach(function (v) {
+        if (v !== video && !v.paused) v.pause();
+      });
+    });
+    video.addEventListener("pause", function () {
+      if (video.currentTime === 0 || video.ended) card.classList.remove("playing");
+    });
+    video.addEventListener("ended", function () { card.classList.remove("playing"); });
+  });
+</script>
+</body>
+</html>
