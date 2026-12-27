@@ -52,7 +52,31 @@
     text-transform: uppercase;
   }
   .intro { margin: 16px auto 0; max-width: 620px; font-size: 15px; line-height: 1.7; color: #14536e; }
-  main { max-width: 1080px; margin: 0 auto; padding: 8px 18px 56px; }
+  .layout { max-width: 1240px; margin: 0 auto; padding: 8px 18px 56px; display: flex; gap: 28px; align-items: flex-start; }
+  aside.menu {
+    position: sticky; top: 18px; flex: 0 0 210px;
+    background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.9);
+    border-radius: 20px; padding: 18px 14px; box-shadow: 0 14px 34px rgba(6,64,94,.18);
+  }
+  aside.menu h2 { font-size: 14px; letter-spacing: .14em; color: #0b6b8f; margin: 2px 8px 12px; }
+  .menu button {
+    display: block; width: 100%; text-align: left; border: 0; cursor: pointer;
+    background: transparent; border-radius: 12px; padding: 11px 12px;
+    font-size: 15.5px; font-weight: 600; color: #14536e; line-height: 1.45;
+  }
+  .menu button .en { display: block; font-size: 12px; font-weight: 500; color: #2b7a99; }
+  .menu button:hover { background: #dff2fa; }
+  .menu button.active { background: #0b6b8f; color: #fff; }
+  .menu button.active .en { color: #bfe9f7; }
+  main { flex: 1 1 auto; min-width: 0; }
+  .loc-title { font-size: 24px; color: #06405e; margin: 4px 0 4px; }
+  .loc-sub { font-size: 13.5px; color: #2b7a99; letter-spacing: .06em; margin-bottom: 18px; }
+  @media (max-width: 760px) {
+    .layout { flex-direction: column; }
+    aside.menu { position: static; flex: none; width: 100%; }
+    .menu nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .menu button { width: auto; }
+  }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
   .card {
     background: rgba(255,255,255,.88);
@@ -100,9 +124,19 @@
     <p class="intro">Yunling 的潛水影片小放映室——海龜巡游、珊瑚礁牆、紅魚群與軟珊瑚花園，點封面就能播放。</p>
   </div>
 </header>
+<div class="layout">
+<aside class="menu">
+  <h2>📍 潛水地點</h2>
+  <nav>
+    <button type="button" data-filter="all" class="active">🎬 全部影片<span class="en">All Reels</span></button>
+    <button type="button" data-filter="pg">🇵🇭 菲律賓 PG 島<span class="en">Puerto Galera, Philippines</span></button>
+  </nav>
+</aside>
 <main>
+  <h2 class="loc-title" id="loc-title">🇵🇭 菲律賓 PG 島</h2>
+  <div class="loc-sub" id="loc-sub">PUERTO GALERA, PHILIPPINES · 4 支影片</div>
   <div class="grid">
-    <article class="card">
+    <article class="card" data-location="pg">
       <div class="player">
         <video controls preload="metadata" poster="posters/dive-1.jpg" playsinline>
           <source src="videos/dive-1.mp4" type="video/mp4" />
@@ -115,7 +149,7 @@
         <span class="dur">⏱ 0:16</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-location="pg">
       <div class="player">
         <video controls preload="metadata" poster="posters/dive-2.jpg" playsinline>
           <source src="videos/dive-2.mp4" type="video/mp4" />
@@ -128,7 +162,7 @@
         <span class="dur">⏱ 0:07</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-location="pg">
       <div class="player">
         <video controls preload="metadata" poster="posters/dive-3.jpg" playsinline>
           <source src="videos/dive-3.mp4" type="video/mp4" />
@@ -141,7 +175,7 @@
         <span class="dur">⏱ 0:10</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-location="pg">
       <div class="player">
         <video controls preload="metadata" poster="posters/dive-4.jpg" playsinline>
           <source src="videos/dive-4.mp4" type="video/mp4" />
@@ -156,11 +190,33 @@
     </article>
   </div>
 </main>
+</div>
 <footer>
   海底小宇宙放映室 Tiny Wonders Cinema · 潛水影片 Dive Reels<br />
   更多海洋生物照片：<a href="https://sites.google.com/view/2026-pg/home">海底小宇宙 Tiny Wonders Under the Sea</a>
 </footer>
 <script>
+  var locInfo = {
+    all: ["🎬 全部影片", "ALL REELS"],
+    pg: ["🇵🇭 菲律賓 PG 島", "PUERTO GALERA, PHILIPPINES"]
+  };
+  document.querySelectorAll(".menu button[data-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.dataset.filter;
+      document.querySelectorAll(".menu button[data-filter]").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      var shown = 0;
+      document.querySelectorAll(".card").forEach(function (card) {
+        var show = f === "all" || card.dataset.location === f;
+        card.style.display = show ? "" : "none";
+        if (show) shown++;
+        if (!show) { var v = card.querySelector("video"); if (!v.paused) v.pause(); }
+      });
+      document.getElementById("loc-title").textContent = locInfo[f][0];
+      document.getElementById("loc-sub").textContent = locInfo[f][1] + " · " + shown + " 支影片";
+    });
+  });
   document.querySelectorAll(".card").forEach(function (card) {
     var video = card.querySelector("video");
     var btn = card.querySelector(".playbtn");
